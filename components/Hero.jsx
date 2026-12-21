@@ -2,7 +2,7 @@ export default function Hero() {
   return (
     <section id="accueil" className="hero">
       <img
-        src="/assets/hero.jpg"
+        src="/assets/hero.webp"
         alt="Coline et Julien, main dans la main dans une allée aux couleurs de l'automne"
         className="hero-photo"
       />

@@ -319,10 +319,10 @@ nav a.active:after {
 .hero-shade {
   background: linear-gradient(
     180deg,
-    rgba(18, 26, 23, 0.35),
-    transparent 47%,
-    transparent 69%,
-    rgba(18, 25, 19, 0.52)
+    rgba(16, 24, 20, 0.62),
+    rgba(16, 24, 20, 0.32) 45%,
+    rgba(16, 24, 20, 0.3) 60%,
+    rgba(16, 24, 20, 0.62)
   );
   z-index: 1;
 }
@@ -1180,7 +1180,7 @@ nav a.active:after {
   inset: 0;
   background:
     linear-gradient(0deg, #1b2b24bf, #17231db0),
-    url("/assets/hero.jpg") center 40% / cover;
+    url("/assets/hero.webp") center 40% / cover;
   z-index: -1;
 }
 .footer-content {
@@ -1427,10 +1427,10 @@ dialog::backdrop {
   .hero-shade {
     background: linear-gradient(
       180deg,
-      #1c211d5f,
-      transparent 52%,
-      transparent 70%,
-      #1c211d94
+      rgba(16, 24, 20, 0.68),
+      rgba(16, 24, 20, 0.35) 50%,
+      rgba(16, 24, 20, 0.32) 68%,
+      rgba(16, 24, 20, 0.68)
     );
   }
   .hero-inner {
