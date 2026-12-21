@@ -51,7 +51,7 @@ export default function Venue() {
             <figure>
               <img
                 src="/assets/ferme-auxonnettes-ceremonie-hd.webp"
-                alt="Espace de cérémonie en plein air, décoré de fleurs et de chaises blanches"
+                alt="Espace de cérémonie en plein air de la Ferme d'Auxonnettes, décoré d'arbres en fleurs"
                 loading="lazy"
               />
               <figcaption>La cérémonie en plein air</figcaption>

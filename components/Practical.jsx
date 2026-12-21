@@ -33,16 +33,11 @@ export default function Practical() {
           <article>
             <div>
               <h3>La Ferme d'Auxonnettes</h3>
-              <p>Sur le lieu de réception</p>
+              <p>
+                Sur le lieu de réception · Chambres réservées pour le mariage —
+                prévenez-nous pour en profiter
+              </p>
             </div>
-            <a
-              className="text-link"
-              href="https://www.ferme-auxonnettes.fr"
-              target="_blank"
-              rel="noopener"
-            >
-              Consulter
-            </a>
           </article>
           <article>
             <div>
