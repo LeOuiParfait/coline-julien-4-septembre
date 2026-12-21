@@ -1099,18 +1099,6 @@ nav a.active:after {
   flex: 1;
   min-width: 150px;
 }
-.check-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 13px;
-}
-.check-list label {
-  margin-bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-}
 .rsvp-form input[type="radio"],
 .rsvp-form input[type="checkbox"] {
   accent-color: #527d6d;

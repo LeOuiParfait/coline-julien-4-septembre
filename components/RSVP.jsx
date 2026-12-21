@@ -28,7 +28,6 @@ export default function RSVP() {
         ? [
             "Nombre de personnes : " + data.get("guests"),
             "Accompagnants : " + (data.get("companions") || "Non précisé"),
-            "Moments : " + (data.getAll("moments").join(", ") || "À préciser"),
           ]
         : []),
       "Message : " + (data.get("message") || "—"),
@@ -176,38 +175,6 @@ export default function RSVP() {
                   placeholder="Ex. Camille, Léa"
                 />
               </label>
-              <fieldset>
-                <legend>Moments auxquels vous participerez</legend>
-                <div className="check-list">
-                  <label>
-                    <input
-                      type="checkbox"
-                      name="moments"
-                      disabled={notAttending}
-                      value="Cérémonie civile"
-                    />{" "}
-                    Cérémonie civile
-                  </label>
-                  <label>
-                    <input
-                      type="checkbox"
-                      name="moments"
-                      disabled={notAttending}
-                      value="Cérémonie religieuse"
-                    />{" "}
-                    Cérémonie religieuse
-                  </label>
-                  <label>
-                    <input
-                      type="checkbox"
-                      name="moments"
-                      disabled={notAttending}
-                      value="Réception"
-                    />{" "}
-                    Réception
-                  </label>
-                </div>
-              </fieldset>
             </div>
             <label>
               Un petit mot ou des précisions
