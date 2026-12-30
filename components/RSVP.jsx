@@ -1,68 +1,29 @@
 "use client";
 import { useRef, useState } from "react";
 
-// Le formulaire prépare un e-mail. Pour envoyer automatiquement les réponses,
-// il faudra connecter votre propre service de messagerie ou une API.
-const RECIPIENT = "coline.servas@gmail.com";
-
 export default function RSVP() {
   const [attendance, setAttendance] = useState("");
   const notAttending = attendance === "Non, malheureusement";
-  const [reply, setReply] = useState("");
-  const [mailHref, setMailHref] = useState("mailto:" + RECIPIENT);
-  const [copyStatus, setCopyStatus] = useState("");
+  const [sendStatus, setSendStatus] = useState("idle");
   const dialogRef = useRef(null);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const yes = data.get("attendance") === "Oui, avec plaisir !";
-    const lines = [
-      "Bonjour Coline et Julien,",
-      "",
-      "Voici ma réponse à votre invitation du 4 septembre 2027.",
-      "Nom : " + data.get("name"),
-      "E-mail : " + data.get("email"),
-      "Présence : " + data.get("attendance"),
-      ...(yes
-        ? [
-            "Nombre de personnes : " + data.get("guests"),
-            "Accompagnants : " + (data.get("companions") || "Non précisé"),
-          ]
-        : []),
-      "Message : " + (data.get("message") || "—"),
-      "",
-      "À bientôt !",
-    ];
-    const response = lines.join("\n");
-    setReply(response);
-    setMailHref(
-      "mailto:" +
-        RECIPIENT +
-        "?subject=" +
-        encodeURIComponent(
-          "RSVP mariage Coline & Julien — " + data.get("name"),
-        ) +
-        "&body=" +
-        encodeURIComponent(response),
-    );
-    setCopyStatus("");
+    setSendStatus("sending");
+    try {
+      const res = await fetch("/api/rsvp", {
+        method: "POST",
+        body: new FormData(event.currentTarget),
+      });
+      setSendStatus(res.ok ? "ok" : "error");
+    } catch {
+      setSendStatus("error");
+    }
     dialogRef.current?.showModal();
   }
 
   function closeDialog() {
     dialogRef.current?.close();
-  }
-
-  async function copyResponse() {
-    try {
-      await navigator.clipboard.writeText(reply);
-      setCopyStatus("Réponse copiée.");
-    } catch {
-      setCopyStatus(
-        "La copie est indisponible. Utilisez le bouton de messagerie.",
-      );
-    }
   }
   return (
     <>
@@ -184,12 +145,15 @@ export default function RSVP() {
                 placeholder="Un message, une allergie ou une information utile…"
               ></textarea>
             </label>
-            <button className="button submit-button" type="submit">
-              Préparer ma réponse
+            <button
+              className="button submit-button"
+              type="submit"
+              disabled={sendStatus === "sending"}
+            >
+              {sendStatus === "sending" ? "Envoi en cours…" : "Envoyer ma réponse"}
             </button>
             <p className="form-note">
-              Votre réponse sera préparée pour être envoyée aux mariés par
-              e-mail.
+              Votre réponse est envoyée directement aux mariés par e-mail.
             </p>
             <div className="response-contact">
               <p>
@@ -237,24 +201,14 @@ export default function RSVP() {
           </p>
           <p className="signature response-signature">Coline & Julien</p>
           <div className="send-response">
-            <p>
-              Votre réponse est prête. Pour la transmettre aux mariés, pensez à
-              l'envoyer depuis votre messagerie.
-            </p>
-            <a className="button" id="mailLink" href={mailHref}>
-              Envoyer ma réponse par e-mail
-            </a>
-            <button
-              type="button"
-              className="text-button copy-answer"
-              id="copyResponse"
-              onClick={copyResponse}
-            >
-              Copier ma réponse
-            </button>
-            <p id="copyStatus" aria-live="polite">
-              {copyStatus}
-            </p>
+            {sendStatus === "error" ? (
+              <p>
+                L'envoi a échoué. Réessayez dans un instant, ou contactez-nous
+                directement ci-dessous.
+              </p>
+            ) : (
+              <p>Votre réponse a bien été envoyée aux mariés.</p>
+            )}
           </div>
           <div className="response-contact">
             <h3>Modifier votre réponse</h3>
